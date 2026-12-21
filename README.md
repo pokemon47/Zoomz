@@ -177,6 +177,10 @@ No authentication, preview upload, image publication, commit, push, or deploymen
 
 **Optional virus scanning:** run a ClamAV daemon and set `CLAMAV_ADDRESS=host:3310` on the app. Uploads are then scanned before they're stored; if it's configured but unreachable, uploads are refused rather than stored unscanned. It isn't in the manifest by default because ClamAV needs about 1.5 GB of memory.
 
+## Deploying on Weeny Cloud
+
+[Deploy Zoomz on Weeny Cloud](https://weeny.cloud/deploy/zoomz) to run the app and PostgreSQL with a private HTTPS route and persistent uploads. The initial sign-in uses a VM-local test mailbox; configure an SMTP relay for ordinary email delivery. The [Docker deployment guide](https://weeny.cloud/recipes/zoomz) covers the first sign-in, persistent media and database configuration.
+
 ## Backups and recovery
 
 `deploy/backup.py` requires Python 3.12+, Docker Compose, and operator access. It briefly stops the single app writer, dumps PostgreSQL, archives all media, includes SHA-256 checksums, then restarts the backend if it was running. Backups use private permissions. Retention defaults to seven days and deletes only matching older backup files after a successful new archive.
